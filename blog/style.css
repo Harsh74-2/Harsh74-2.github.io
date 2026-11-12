@@ -30,7 +30,7 @@ nav .name b { color: var(--accent); font-weight: 600; }
 nav .links { display: flex; gap: 24px; font-size: 14px; }
 nav .links a { color: var(--muted); text-decoration: none; }
 nav .links a:hover { color: var(--text); }
-nav .support { color: var(--accent); }
+nav .support, footer .support { color: var(--accent); }
 
 article, .list { max-width: 720px; padding: 56px 24px; margin: 0 auto; }
 article h1, .list h1 { font-size: 30px; line-height: 1.25; margin-bottom: 8px; text-wrap: balance; }

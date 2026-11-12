@@ -3,12 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Train your own neural surrogate for N-body dynamics in an afternoon - Harsh Kumar</title>
-<meta name="description" content="A hands-on walkthrough: build and train a small per-body MLP surrogate for gravitational N-body dynamics in PyTorch, evaluate it honestly with sliding-window rollout, and know when renting a GPU actually pays off.">
+<title>Train a neural N-body surrogate in an afternoon - Harsh Kumar</title>
+<meta name="description" content="Build and train a small per-body MLP surrogate for gravitational N-body dynamics in PyTorch, and evaluate it honestly with sliding-window rollout.">
 <link rel="canonical" href="https://harsh74-2.github.io/blog/gpu-walkthrough/">
+<meta name="author" content="Harsh Kumar">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Train a neural N-body surrogate in an afternoon">
+<meta property="og:description" content="Build and train a small per-body MLP surrogate for gravitational N-body dynamics in PyTorch, and evaluate it honestly with sliding-window rollout.">
+<meta property="og:url" content="https://harsh74-2.github.io/blog/gpu-walkthrough/">
+<meta property="og:site_name" content="harsh.kumar">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23111' stroke='%23a7f3d0' stroke-width='6'/></svg>">
 <meta name="theme-color" content="#101112">
 <link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Train a neural N-body surrogate in an afternoon",
+  "description": "Build and train a small per-body MLP surrogate for gravitational N-body dynamics in PyTorch, and evaluate it honestly with sliding-window rollout.",
+  "datePublished": "2026-11-02",
+  "dateModified": "2026-11-13",
+  "url": "https://harsh74-2.github.io/blog/gpu-walkthrough/",
+  "mainEntityOfPage": "https://harsh74-2.github.io/blog/gpu-walkthrough/",
+  "author": {
+    "@type": "Person",
+    "name": "Harsh Kumar",
+    "url": "https://harsh74-2.github.io/",
+    "sameAs": ["https://github.com/Harsh74-2", "https://harsh74-2.github.io/N-body-surrogates/"]
+  },
+  "keywords": ["neural surrogate", "PyTorch", "N-body simulation", "MLP", "GPU training", "sliding-window rollout"],
+  "isPartOf": "https://harsh74-2.github.io/blog/"
+}
+</script>
 </head>
 <body>
 
@@ -35,7 +62,7 @@
   <ul>
     <li>Python + PyTorch, any recent version</li>
     <li>A simulator (30 lines: leapfrog integration of N bodies, see any celestial mechanics primer &mdash; or use <code>numpy</code> alone)</li>
-    <li>A GPU? Not initially. A small per-body MLP trains in minutes on a laptop CPU. Rent one only when you scale to GNNs or thousands of trajectories &mdash; more in &sect;6.</li>
+    <li>A GPU? Not initially. A small per-body MLP trains in minutes on a laptop CPU. Rent one only when you scale to GNNs or thousands of trajectories &mdash; more in Step 6.</li>
   </ul>
 
   <h2>Step 1: generate trajectories</h2>
@@ -98,7 +125,7 @@ for epoch in range(...):
     <li><strong>Report divergence, not just mean error.</strong> A rollout that explodes is a result, not a to-be-suppressed footnote.</li>
   </ul>
 
-  <h2>&sect;6: when does renting a GPU actually pay off?</h2>
+  <h2>Step 6: when does renting a GPU actually pay off?</h2>
 
   <p>Be honest with yourself about the scaling: an MLP on a few thousand windows is a CPU job. GPU rental earns its cost when you (a) move to GNN surrogates &mdash; my GNN was dramatically better in-distribution at high body counts &mdash; (b) widen your dataset to millions of windows, or (c) run sweep after sweep during experiment search. Then an on-demand GPU by the hour beats owning anything, since a couple of dollars of compute covers a full experiment day at the small end.</p>
 
@@ -109,9 +136,9 @@ for epoch in range(...):
   <p><a class="textlink" href="https://github.com/Harsh74-2/n-body-surrogates">Full benchmark source (MIT)</a> &middot; <a class="textlink" href="https://harsh74-2.github.io/N-body-surrogates/">Results &amp; audit tables</a></p>
 
   <!-- RunPod referral: earnings from referred usage; see RunPod referral terms. -->
-  <p><a class="textlink" href="https://runpod.io?ref=teim9mzm">Renting GPUs for your own scaling experiments? Here's my RunPod link &nearr;</a> &middot; <em>referral link &mdash; supports the blog at no extra cost to you.</em></p>
+  <p><a class="textlink" href="https://runpod.io?ref=teim9mzm" rel="sponsored">Renting GPUs for your own scaling experiments? Here's my RunPod link &nearr;</a> &middot; <em>referral link &mdash; supports the blog at no extra cost to you.</em></p>
 
-  <!-- TODO (monetization): Pinecone link belongs in a future retrieval post; via network approval (re-apply Nov 2026). -->
+  
 
   <p><a class="textlink" href="https://ko-fi.com/harsh40194">Support this work on Ko-fi &nearr;</a></p>
 

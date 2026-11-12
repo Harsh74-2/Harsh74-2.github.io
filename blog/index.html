@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog - Harsh Kumar</title>
 <meta name="theme-color" content="#101112">
+<meta property="og:title" content="Harsh Kumar - blog">
+<meta property="og:description" content="Notes on machine learning for physical dynamics: rollout stability, out-of-distribution validation, honest evaluation.">
+<meta property="og:url" content="https://harsh74-2.github.io/blog/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <meta name="description" content="Notes on machine learning for physical dynamics: rollout stability, out-of-distribution validation, and honest evaluation of neural surrogates.">
+<link rel="canonical" href="https://harsh74-2.github.io/blog/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23111' stroke='%23a7f3d0' stroke-width='6'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class=\"aurora-fld\" aria-hidden=\"true\"></div>
+
 
 <nav>
   <div class="wrap">
@@ -29,7 +35,7 @@
 
   <!-- posts, newest first -->
   <article style="padding:0 0 28px;">
-    <h2 style="font-size:20px; margin-bottom:0;"><a class="textlink" href="gpu-walkthrough/">Train your own neural surrogate for N-body dynamics in an afternoon</a></h2>
+    <h2 style="font-size:20px; margin-bottom:0;"><a class="textlink" href="gpu-walkthrough/">Train a neural N-body surrogate in an afternoon</a></h2>
     <p class="meta">2026-11-02 &middot; hands-on walkthrough</p>
     <p>Build a per-body MLP surrogate in PyTorch: simulate, window, train, and evaluate honestly with sliding-window rollout &mdash; plus when renting a GPU actually pays off.</p>
   </article>
@@ -41,7 +47,7 @@
   </article>
 
   <article style="padding:0 0 28px; border-bottom: none;">
-    <h2 style="font-size:20px; margin-bottom:0;"><a class="textlink" href="ood-checklist/">Validating a dynamics surrogate out of distribution (without fooling yourself)</a></h2>
+    <h2 style="font-size:20px; margin-bottom:0;"><a class="textlink" href="ood-checklist/">Validate a dynamics surrogate out of distribution</a></h2>
     <p class="meta">2026-11-02 &middot; OOD validation, evaluation checklist</p>
     <p>A checklist distilled from validating MLP/LSTM/GNN surrogates against real NASA JPL Horizons Solar-System data. Six ways a model looks great in-distribution and fails when pointed at the real sky - and how to catch each one.</p>
   </article>
