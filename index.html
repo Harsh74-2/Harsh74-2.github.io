@@ -10,7 +10,7 @@
   @font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   @font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
   :root {
-    --bg: #0e0f11; --bg-soft: #17181a; --text: #e6e7e8; --muted: #9a9c9e;
+    --bg: #0e0f11; --bg-soft: #17181a; --text: #e6e7e8; --muted: #a9abae;
     --accent: #6ee7b7; --accent2: #38bdf8; --line: #26282a;
     --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, monospace;
     --sans: "Satoshi", system-ui, "Segoe UI", sans-serif;
@@ -54,12 +54,14 @@
   .cta.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); margin-left: 12px; font-weight: 500; }
   .cta.ghost:hover { box-shadow: inset 0 0 0 1px var(--muted); }
   .hero .media { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1/1; background: var(--bg-soft); box-shadow: 0 24px 80px rgba(0,0,0,.5); }
-  .hero .media video, .hero .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero .media video { width: 100%; height: 100%; object-fit: cover; display: block;
+    -webkit-mask-image: radial-gradient(120% 120% at 50% 45%, #000 55%, transparent 96%);
+    mask-image: radial-gradient(120% 120% at 50% 45%, #000 55%, transparent 96%); }
   .hero .media figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 16px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); background: color-mix(in srgb, var(--bg) 74%, transparent); }
   .hero .media figcaption b { color: var(--accent); font-weight: 500; }
 
   /* kinetic fact marquee (the only one on the page) */
-  .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; overflow: hidden; white-space: nowrap; }
+  .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; background: var(--bg-soft); overflow: hidden; white-space: nowrap; position: relative; z-index: 1; }
   .ticker .track { display: inline-block; animation: slide 38s linear infinite; }
   .ticker span { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; color: var(--muted); padding: 0 26px; }
   .ticker span b { color: var(--accent); font-weight: 500; }
@@ -76,7 +78,7 @@
   .project .media::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .4s; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(110,231,183,.14), transparent 65%); pointer-events: none; }
   .project .media:hover { transform: translateY(-6px) scale(1.012); box-shadow: 0 22px 60px rgba(0,0,0,.45); }
   .project .media:hover::after { opacity: 1; }
-  .project img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .project img { width: 100%; aspect-ratio: 4/3; object-fit: contain; display: block; padding: 10px; }
   .project h3 { font-size: 24px; margin-bottom: 12px; letter-spacing: -0.01em; }
   .project p { color: var(--muted); margin-bottom: 18px; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
@@ -152,7 +154,7 @@
     <canvas class="backdrop" aria-hidden="true"></canvas>
     <div>
       <h1><span class="word">Machine</span> <span class="word">learning</span> <span class="word">that</span> <span class="word">obeys</span> <span class="word accent">gravity.</span></h1>
-      <p class="lead">BSc Computer Science. I train MLP, LSTM and graph neural networks against a real gravitational integrator and prove them out of distribution on the Solar System.</p>
+      <p class="lead">I train neural networks against real orbital physics and publish exactly where they break.</p>
       <div class="ctas">
         <a class="cta" href="#projects">See projects</a>
         <a class="cta ghost" href="https://harsh74-2.github.io/N-body-surrogates/">Benchmark results</a>
@@ -161,14 +163,13 @@
     </div>
     <figure class="media">
       <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" src="https://harsh74-2.github.io/N-body-surrogates/animations/N100_gnn_stable_sun_planets_moon/preset_sun_planets_moon_gnn_stable_3d.mp4"></video>
-      <figcaption><b>GNN rollout</b> Sun, planets and Moon, surrogate trajectories</figcaption>
     </figure>
   </div>
 </header>
 
 <div class="ticker" aria-hidden="true">
   <div class="track">
-    <span>3 model families under identical training budgets</span><span><b>5x</b> lower error without autoregressive feedback</span><span>7 Solar-System presets from NASA JPL Horizons</span><span><b>N = 10..100</b> per-body variable-N surrogates</span><span><b>0%</b> task recovery on gpt-oss:120b agent chains</span><span>1149 links crawled green on the findings site</span><span>3 model families under identical training budgets</span><span><b>5x</b> lower error without autoregressive feedback</span><span>7 Solar-System presets from NASA JPL Horizons</span><span><b>N = 10..100</b> per-body variable-N surrogates</span><span><b>0%</b> task recovery on gpt-oss:120b agent chains</span><span>1149 links crawled green on the findings site</span>
+    <span>3 model families under identical training budgets</span><span><b>5-6x</b> accuracy cost with autoregressive feedback</span><span>7 Solar-System presets from NASA JPL Horizons</span><span><b>N = 10..100</b> per-body variable-N surrogates</span><span><b>0%</b> task recovery on gpt-oss:120b agent chains</span><span>1149 links crawled green on the findings site</span><span>3 model families under identical training budgets</span><span><b>5-6x</b> accuracy cost with autoregressive feedback</span><span>7 Solar-System presets from NASA JPL Horizons</span><span><b>N = 10..100</b> per-body variable-N surrogates</span><span><b>0%</b> task recovery on gpt-oss:120b agent chains</span><span>1149 links crawled green on the findings site</span>
   </div>
 </div>
 
