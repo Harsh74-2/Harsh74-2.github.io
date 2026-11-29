@@ -29,7 +29,7 @@ export default function PostOodChecklist() {
 
       <h2>5. Beware survivor bias in the mean</h2>
 
-      <p>Most presets kept only two surviving presets (inner planets, sun-earth-only). Averaged over survivors only, the OOD rollout mean looks like a tidy 63&ndash;73% plateau. But the N=100 LSTM averaged 97.9% over a single surviving preset - its &ldquo;mean&rdquo; is one near-death rollout. Always report, per cell, how many presets survived before you read the average.</p>
+      <p>Most presets kept only two surviving presets (inner planets, sun-earth-only). Averaged over survivors only, the OOD rollout mean looks like a tidy 63&ndash;73% plateau. But the N=100 LSTM-stable averaged 97.9% over a single surviving preset - its &ldquo;mean&rdquo; is one near-death rollout, while the standard variant diverged outright. Always report, per cell, how many presets survived before you read the average.</p>
 
       <h2>6. Check scaling claims at both ends</h2>
 

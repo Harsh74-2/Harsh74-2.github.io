@@ -21,7 +21,6 @@ export default function Home() {
           <>
             <Button asChild><a href="#projects">See projects</a></Button>
             <Button variant="ghost" asChild><a href="https://harsh74-2.github.io/N-body-surrogates/">Benchmark results</a></Button>
-            <Button variant="ghost" asChild><a href="https://harsh74-2.github.io/storefront/">I build creator portfolios - see the offer</a></Button>
           </>
         }
         media={

@@ -10,9 +10,9 @@ export interface Project {
   media: React.ReactNode
 }
 
-export function ProjectRow({ project, reversed }: { project: Project; reversed?: boolean }) {
+export function ProjectRow({ project }: { project: Project }) {
   return (
-    <div className={`project ${reversed ? 'rev' : ''}`}>
+    <div className={`project`}>
       <div>
         <h3>{project.title}</h3>
         <div className="facts">
@@ -37,7 +37,7 @@ export const PROJECTS: Project[] = [
     linkLabel: 'Source and benchmark site',
     href: 'https://github.com/Harsh74-2/N-body-surrogates',
     media: (
-      <img src="https://harsh74-2.github.io/N-body-surrogates/plots/real_case/N100_gnn_stable/dashboard.png" alt="Evaluation dashboard for the GNN surrogate on the N=100 stable solar-system preset" width={800} height={600} loading="lazy" />
+      <img src="/assets/n100_dashboard.png" alt="Evaluation dashboard for the GNN surrogate on the N=100 stable solar-system preset" width={800} height={600} loading="lazy" />
     ),
   },
   {

@@ -28,7 +28,7 @@ export function Nav({ variant }: { variant: 'home' | 'blog' | 'resume' }) {
         <a className="name" href={nameHref}><b>harsh</b>.kumar</a>
         <div className="links">
           {NAV_LINKS[variant].map(l => (
-            <a key={l.label} href={l.href} className={variant === 'blog' && l.label === 'Blog' ? 'active' : undefined}>
+            <a key={l.label} href={l.href} aria-current={variant === 'blog' && l.label === 'Blog' ? 'page' : undefined} className={variant === 'blog' && l.label === 'Blog' ? 'active' : undefined}>
               {l.label}
             </a>
           ))}

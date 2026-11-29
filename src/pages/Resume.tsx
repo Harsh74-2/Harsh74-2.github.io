@@ -8,6 +8,7 @@ export default function Resume() {
   useEffect(() => {
     const els = document.querySelectorAll('[data-reveal]')
     els.forEach((el, i) => (el as HTMLElement).style.setProperty('--d', (i % 4) * 0.07 + 's'))
+    if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return }
     const io = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
     }, { threshold: 0.12 })
