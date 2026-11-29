@@ -240,9 +240,14 @@ footer.resume-footer a { color: var(--primary); text-decoration: none; }
   :root { --background: #fff; --foreground: #1a1a1a; --muted-foreground: #444; --border: #ccc; --primary: #0a6e46; --bg-soft: #fff; }
   nav, .no-print, .aurora, .metrics { display: none !important; }
   * { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
-  body { background: #fff; }
-  .resume-top { padding: 0 0 12px; }
-  .resume-page section { padding: 14px 0; break-inside: avoid; }
+  body { background: #fff; font-size: 13px; }
+  .resume-top { padding: 0 0 8px; }
+  .resume-top h1 { font-size: 30px; }
+  .resume-top .contact { margin-top: 10px; }
+  .statline { margin-top: 12px; }
+  .resume-page section { padding: 8px 0; break-inside: avoid; }
+  .entry + .entry { margin-top: 10px; }
+  .skills { gap: 5px; }
   a { color: inherit; text-decoration: none; }
   .resume-wrap { max-width: none; }
 }
