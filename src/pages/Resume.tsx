@@ -59,7 +59,6 @@ export default function Resume() {
           <div className="entry">
             <div className="entry-head">
               <h3>Accelerating Spatial Universe Simulations: A Performance Analysis of Neural Network Surrogates vs. Traditional Algorithmic Models in Python</h3>
-              <span className="when">Submitted 25 Sep 2026</span>
             </div>
             <div className="where">IU International University of Applied Sciences, Germany</div>
             <ul>
