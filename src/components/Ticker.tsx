@@ -7,13 +7,12 @@ const FACTS = [
   <>1149 links crawled green on the findings site</>,
 ]
 
-// kinetic fact marquee - the only one on the page
+// benchmark facts, static row (marquee removed: WCAG 2.2.2 pause-control rule)
 export function Ticker() {
-  const items = [...FACTS, ...FACTS]
   return (
-    <div className="ticker" aria-hidden="true">
+    <div className="ticker">
       <div className="track">
-        {items.map((f, i) => <span key={i}>{f}</span>)}
+        {FACTS.map((f, i) => <span key={i}>{f}</span>)}
       </div>
     </div>
   )

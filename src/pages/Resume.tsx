@@ -40,6 +40,20 @@ export default function Resume() {
       </div>
 
       <div className="resume-wrap resume-page">
+        <section id="education" data-reveal>
+          <h2>Education</h2>
+          <div className="entry">
+            <div className="entry-head">
+              <h3>B.Sc. Computer Science</h3>
+              <span className="when">Expected November 2026</span>
+            </div>
+            <div className="where">IU International University of Applied Sciences, Germany</div>
+            <ul>
+              <li>Coursework focus: machine learning, algorithms, software engineering, mathematics.</li>
+            </ul>
+          </div>
+        </section>
+
         <section id="thesis" data-reveal>
           <h2>Bachelor Thesis</h2>
           <div className="entry">
@@ -84,7 +98,7 @@ export default function Resume() {
               <span className="when">github.com/Harsh74-2/VR-WEB-APP</span>
             </div>
             <ul>
-              <li>Interactive virtual-reality experience in the browser. JavaScript and WebGL, no native install.</li>
+              <li>Built a VR tour platform end to end (React + A-Frame + Express + MongoDB) that runs entirely in the browser: 360 panorama viewer with hotspots, plus an AI guide agent backed by a local LLM that answers questions and teleports the camera.</li>
             </ul>
           </div>
         </section>
@@ -95,21 +109,7 @@ export default function Resume() {
             <div className="row"><b>ML / DL</b><span>PyTorch, graph neural networks, LSTM / RNN, MLP, training pipelines, OOD validation</span></div>
             <div className="row"><b>Python</b><span>NumPy, data pipelines (npz / json), matplotlib, testing</span></div>
             <div className="row"><b>Engineering</b><span>Git, Linux (WSL2), reproducible experiments, code review</span></div>
-            <div className="row"><b>Web / Other</b><span>JavaScript, Three.js / WebGL, HTML / CSS, LaTeX</span></div>
-          </div>
-        </section>
-
-        <section id="education" data-reveal>
-          <h2>Education</h2>
-          <div className="entry">
-            <div className="entry-head">
-              <h3>B.Sc. Computer Science</h3>
-              <span className="when">April 2022 - November 2026</span>
-            </div>
-            <div className="where">IU International University of Applied Sciences, Germany</div>
-            <ul>
-              <li>Coursework focus: machine learning, algorithms, software engineering, mathematics.</li>
-            </ul>
+            <div className="row"><b>Web</b><span>JavaScript, Three.js / WebGL</span></div>
           </div>
         </section>
       </div>

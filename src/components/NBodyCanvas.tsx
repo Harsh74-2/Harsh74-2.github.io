@@ -12,6 +12,7 @@ export function NBodyCanvas() {
     if (!x) return
     let W: number, H: number, bs: { x: number; y: number; vx: number; vy: number; m: number; tr: number[][] }[] = []
     let raf = 0
+    let visible = true
     const G = 170, DT = 1 / 120
 
     const reset = () => {
@@ -38,25 +39,30 @@ export function NBodyCanvas() {
     }
     let acc = 0
     const frame = () => {
-      acc += 2
-      while (acc-- > 0) step()
-      x.clearRect(0, 0, W, H)
-      for (const b of bs) {
-        b.tr.push([b.x, b.y])
-        if (b.tr.length > 46) b.tr.shift()
-        x.beginPath(); x.strokeStyle = 'rgba(110,231,183,.32)'; x.lineWidth = devicePixelRatio * .8
-        x.moveTo(b.tr[0][0], b.tr[0][1])
-        for (const p of b.tr) x.lineTo(p[0], p[1])
-        x.stroke()
-        x.beginPath(); x.fillStyle = b.m > 180 ? 'rgba(56,189,248,.8)' : 'rgba(110,231,183,.62)'
-        x.arc(b.x, b.y, Math.max(1.6, 1.6 + devicePixelRatio * (1 + b.m / 160)), 0, 6.2832); x.fill()
+      // draw only while the hero is on screen; rAF keeps the loop alive
+      if (visible) {
+        acc += 2
+        while (acc-- > 0) step()
+        x.clearRect(0, 0, W, H)
+        for (const b of bs) {
+          b.tr.push([b.x, b.y])
+          if (b.tr.length > 46) b.tr.shift()
+          x.beginPath(); x.strokeStyle = 'rgba(110,231,183,.32)'; x.lineWidth = devicePixelRatio * .8
+          x.moveTo(b.tr[0][0], b.tr[0][1])
+          for (const p of b.tr) x.lineTo(p[0], p[1])
+          x.stroke()
+          x.beginPath(); x.fillStyle = b.m > 180 ? 'rgba(56,189,248,.8)' : 'rgba(110,231,183,.62)'
+          x.arc(b.x, b.y, Math.max(1.6, 1.6 + devicePixelRatio * (1 + b.m / 160)), 0, 6.2832); x.fill()
+        }
       }
       raf = requestAnimationFrame(frame)
     }
+    const io = new IntersectionObserver(es => { visible = es[0]?.isIntersecting ?? true }, { threshold: 0 })
+    io.observe(c)
     reset()
     addEventListener('resize', reset)
     frame()
-    return () => { cancelAnimationFrame(raf); removeEventListener('resize', reset) }
+    return () => { cancelAnimationFrame(raf); removeEventListener('resize', reset); io.disconnect() }
   }, [])
 
   return <canvas className="backdrop" aria-hidden="true" ref={ref} />

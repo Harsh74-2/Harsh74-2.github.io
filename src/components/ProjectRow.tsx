@@ -33,7 +33,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'N-body ML Surrogates',
     facts: ['PyTorch', 'GNN', 'LSTM', 'MLP', 'NASA JPL Horizons'],
-    blurb: 'Bachelor thesis work. Learned surrogates for gravitational N-body dynamics, trained at body counts from 10 to 100, then validated out of distribution on real Solar-System initial conditions. Includes a rollout-stability benchmark comparing autoregressive compounding across architectures.',
+    blurb: 'Bachelor thesis work. Built per-body MLP, LSTM and GNN surrogates in PyTorch for gravitational N-body dynamics at body counts 10–100, then validated them out of distribution on 7 real Solar-System presets from NASA JPL Horizons ephemerides. Measured result: autoregressive feedback costs 5–6× in accuracy — a lower bound, since diverged rollouts were excluded.',
     linkLabel: 'Source and benchmark site',
     href: 'https://github.com/Harsh74-2/N-body-surrogates',
     media: (
@@ -43,7 +43,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'agentdrift',
     facts: ['Python', 'Evaluation', 'LLM agents', 'Zero dependencies'],
-    blurb: 'An eval harness for LLM agents: measures how a single bad tool call compounds along a trajectory until the final answer breaks. Onset-based per-step error estimation, recovery rates, amplification against the independent-error baseline. Validated on a deterministic simulation backend; runs against any OpenAI-compatible model.',
+    blurb: 'Built an eval harness measuring how a single bad tool call compounds along an LLM-agent trajectory until the final answer breaks — onset-based per-step error estimation, recovery rates, amplification against the independent-error baseline. Measured on gpt-oss:120b: 56% task success at 13.4% per-step error with 0% recovery — the model never corrects its first mistake. Pure stdlib Python; runs against any OpenAI-compatible model.',
     linkLabel: 'Source',
     href: 'https://github.com/Harsh74-2/agentdrift',
     media: (
@@ -53,7 +53,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'VR Web App',
     facts: ['React', 'A-Frame', 'Express', 'MongoDB', 'AI guide agent'],
-    blurb: 'A virtual-reality tour platform in the browser: 360 panorama viewer with hotspots, plus an AI guide agent backed by a local LLM that answers questions about the tour and teleports the camera on request.',
+    blurb: 'Built end to end and deployed in the browser (React, A-Frame, Express, MongoDB — no native install): a 360-panorama VR tour platform with hotspots, plus an AI guide agent backed by a local LLM that answers questions about the tour and teleports the camera on request.',
     linkLabel: 'Source',
     href: 'https://github.com/Harsh74-2/VR-WEB-APP',
     media: (

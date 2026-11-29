@@ -3,3 +3,4 @@ node_modules/
 dist/
 qa-*.png
 tsconfig.tsbuildinfo
+qa2-*.png
