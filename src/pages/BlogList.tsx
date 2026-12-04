@@ -25,7 +25,6 @@ const POSTS = [
 export default function BlogList() {
   return (
     <>
-      <div className="aurora" aria-hidden="true" />
       <Nav variant="blog" />
       <section className="list">
         <h1>Blog</h1>

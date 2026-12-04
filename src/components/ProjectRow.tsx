@@ -10,9 +10,15 @@ export interface Project {
   media: React.ReactNode
 }
 
-export function ProjectRow({ project }: { project: Project }) {
-  return (
-    <div className={`project`}>
+// three deliberately different compositions: flagship (interactive, wide),
+// text-forward (no glare, quiet lift), media-first (media leads)
+export type ProjectVariant = 'flagship' | 'text' | 'media'
+
+export function ProjectRow({ project, variant }: { project: Project; variant?: ProjectVariant }) {
+  const v: ProjectVariant = variant ?? 'text'
+  const cls = `project project--${v}`
+  const body = (
+    <>
       <div>
         <h3>{project.title}</h3>
         <div className="facts">
@@ -21,11 +27,12 @@ export function ProjectRow({ project }: { project: Project }) {
         <p>{project.blurb}</p>
         <a className="textlink" href={project.href}>{project.linkLabel}</a>
       </div>
-      <Spotlight className="media">
-        {project.media}
-      </Spotlight>
-    </div>
+      {v === 'flagship'
+        ? <Spotlight className="media">{project.media}</Spotlight>
+        : <figure className="media">{project.media}</figure>}
+    </>
   )
+  return <div className={cls}>{body}</div>
 }
 
 // the three selected-work rows, copy kept byte-identical from the legacy page

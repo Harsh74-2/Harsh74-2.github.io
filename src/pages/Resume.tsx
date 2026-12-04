@@ -18,7 +18,6 @@ export default function Resume() {
 
   return (
     <>
-      <div className="aurora" aria-hidden="true" />
       <Nav variant="resume" />
 
       <div className="resume-wrap">

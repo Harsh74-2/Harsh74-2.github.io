@@ -1,5 +1,4 @@
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
 import { Hero } from '@/components/Hero'
@@ -12,7 +11,6 @@ const STACK = ['Python', 'PyTorch', 'Graph Neural Networks', 'NumPy', 'JavaScrip
 export default function Home() {
   return (
     <>
-      <div className="aurora" aria-hidden="true" />
       <Nav variant="home" />
 
       <Hero
@@ -35,7 +33,9 @@ export default function Home() {
         <Reveal as="p" delay=".08s" className="sub">
           Three open projects. Every number on the benchmark pages comes from a held-out test split, read straight from the result files.
         </Reveal>
-        {PROJECTS.map(p => <ProjectRow key={p.title} project={p} />)}
+        <ProjectRow project={PROJECTS[0]} variant="flagship" />
+        <ProjectRow project={PROJECTS[1]} variant="text" />
+        <ProjectRow project={PROJECTS[2]} variant="media" />
       </section>
 
       <section id="about" className="wrap about">
@@ -46,8 +46,8 @@ export default function Home() {
         <Reveal as="p" delay=".14s">
           Currently building agent-evaluation tooling and sharpening the same evaluation discipline on smaller research questions.
         </Reveal>
-        <Reveal delay=".2s" className="stack">
-          {STACK.map(s => <Badge key={s} variant="stack">{s}</Badge>)}
+        <Reveal delay=".2s" className="toolset">
+          <p>{STACK.join(', ')}</p>
         </Reveal>
       </section>
 
