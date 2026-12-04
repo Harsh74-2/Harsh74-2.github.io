@@ -44,7 +44,7 @@ export default function Resume() {
           <h2>Education</h2>
           <div className="entry">
             <div className="entry-head">
-              <h3>B.Sc. Computer Science</h3>
+              <h3>B.Sc. (Bachelor of Science), Computer Science</h3>
               <span className="when">Expected November 2026</span>
             </div>
             <div className="where">IU International University of Applied Sciences, Germany</div>
@@ -62,9 +62,9 @@ export default function Resume() {
             </div>
             <div className="where">IU International University of Applied Sciences, Germany</div>
             <ul>
-              <li>Built per-body, <b>variable-N surrogate pipelines in PyTorch</b> (MLP, LSTM, graph neural networks) for 3D gravitational N-body simulation, trained at body counts N = 10, 25, 50 and 100.</li>
-              <li>Validated all three architectures <b>out of distribution</b> on real Solar-System initial conditions from <b>NASA JPL Horizons</b> ephemerides across 7 presets.</li>
-              <li>Designed the evaluation methodology: held-out test splits, unified metrics across model types, and a rollout-stability benchmark quantifying autoregressive error compounding (~5x higher error with feedback loops).</li>
+              <li>Built per-body, <b>variable-N surrogate pipelines in PyTorch</b> (MLP, LSTM, graph neural networks) for 3D gravitational N-body simulation, trained at body counts N = 10, 25, 50 and 100 on CUDA GPUs.</li>
+              <li>Validated all three architectures <b>out of distribution</b> on real Solar-System initial conditions from <b>NASA JPL Horizons</b> ephemerides across 7 presets (surviving rollouts plateaued in a 63-73% error band).</li>
+              <li>Designed the evaluation methodology: held-out test splits, unified metrics across model types, and a rollout-stability benchmark quantifying autoregressive error compounding (5-6x accuracy cost with feedback - a lower bound, since fully diverged rollouts were excluded).</li>
               <li>Published all results, animations and dashboards as a public benchmark site: <a className="textlink" href="https://harsh74-2.github.io/N-body-surrogates/">harsh74-2.github.io/N-body-surrogates</a>.</li>
             </ul>
           </div>
@@ -78,7 +78,7 @@ export default function Resume() {
               <span className="when">github.com/Harsh74-2/agentdrift</span>
             </div>
             <ul>
-              <li>Built an eval harness measuring how a single bad tool call compounds along an LLM-agent trajectory until the final answer breaks: onset-based per-step error estimation, recovery rates, amplification against the independent-error baseline. Pure stdlib Python.</li>
+              <li>Built an eval harness measuring how a single bad tool call compounds along an LLM-agent trajectory until the final answer breaks: onset-based per-step error estimation, recovery rates, amplification against the independent-error baseline. Pure stdlib Python; runs against any OpenAI-compatible endpoint.</li>
               <li><b>Measured</b> gpt-oss:120b at 56% task success with 13.4% per-step error and 0% recovery: the model never corrects its first mistake.</li>
             </ul>
           </div>
