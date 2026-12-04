@@ -101,9 +101,9 @@ nav .links a:hover, nav .links a.active { color: var(--foreground); }
 .hero h1 .accent { color: var(--primary); position: relative; }
 .hero p.lead { color: var(--muted-foreground); max-width: 46ch; margin: 22px 0 30px; font-size: 17px; }
 .hero .media { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 1/1; background: var(--bg-soft); box-shadow: 0 18px 48px rgba(25, 26, 28, .08); }
-.hero .media video { width: 100%; height: 100%; object-fit: cover; display: block;
-  -webkit-mask-image: radial-gradient(120% 120% at 50% 45%, #000 55%, transparent 96%);
-  mask-image: radial-gradient(120% 120% at 50% 45%, #000 55%, transparent 96%); }
+/* the 3D sim canvas: drag to orbit (canvas-scoped pointer events only) */
+.hero .media canvas { cursor: grab; }
+.hero .media canvas:active { cursor: grabbing; }
 
 /* benchmark facts - static row (marquee dropped: WCAG 2.2.2 requires a pause control) */
 .ticker { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 18px 0; background: var(--background); position: relative; z-index: 1; }

@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react'
 import { Button } from '@/components/ui/button'
 import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
@@ -5,6 +6,9 @@ import { Hero } from '@/components/Hero'
 import { Ticker } from '@/components/Ticker'
 import { ProjectRow, PROJECTS } from '@/components/ProjectRow'
 import { Reveal } from '@/components/Reveal'
+
+// three.js is ~142 kB gz; code-split it off the initial hero payload
+const HeroSim = lazy(() => import('@/components/HeroSim').then((m) => ({ default: m.HeroSim })))
 
 const STACK = ['Python', 'PyTorch', 'Graph Neural Networks', 'NumPy', 'JavaScript', 'Three.js / WebGL', 'Git', 'Linux / WSL2']
 
@@ -22,7 +26,9 @@ export default function Home() {
           </>
         }
         media={
-          <video autoPlay muted loop playsInline preload="metadata" aria-hidden="true" src="https://harsh74-2.github.io/N-body-surrogates/animations/N100_gnn_stable_sun_planets_moon/preset_sun_planets_moon_gnn_stable_3d.mp4" />
+          <Suspense fallback={null}>
+            <HeroSim />
+          </Suspense>
         }
       />
 
