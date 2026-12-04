@@ -26,16 +26,17 @@ export default function BlogList() {
   return (
     <>
       <Nav variant="blog" />
-      <section className="list">
+      <section className="list blog-list">
         <h1>Blog</h1>
         <p className="meta">ML for physical dynamics - rollout stability, OOD validation, honest evaluation.</p>
+        {/* hierarchy: first post featured large, rest compact; meta as a side rail */}
         {POSTS.map((p, i) => (
-          <article key={p.href} style={{ padding: '0 0 28px', borderBottom: i === POSTS.length - 1 ? 'none' : undefined }}>
-            <h2 style={{ fontSize: 20, marginBottom: 0 }}>
+          <article key={p.href} className={i === 0 ? 'post--featured' : 'post--compact'}>
+            <h2 className="post-title">
               <a className="textlink" href={p.href}>{p.title}</a>
             </h2>
-            <p className="meta">{p.meta}</p>
-            <p>{p.blurb}</p>
+            <p className="post-blurb">{p.blurb}</p>
+            <p className="post-meta">{p.meta}</p>
           </article>
         ))}
       </section>

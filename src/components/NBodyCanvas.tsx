@@ -47,11 +47,11 @@ export function NBodyCanvas() {
         for (const b of bs) {
           b.tr.push([b.x, b.y])
           if (b.tr.length > 46) b.tr.shift()
-          x.beginPath(); x.strokeStyle = 'rgba(110,231,183,.32)'; x.lineWidth = devicePixelRatio * .8
+          x.beginPath(); x.strokeStyle = 'rgba(10,110,70,.28)'; x.lineWidth = devicePixelRatio * .8
           x.moveTo(b.tr[0][0], b.tr[0][1])
           for (const p of b.tr) x.lineTo(p[0], p[1])
           x.stroke()
-          x.beginPath(); x.fillStyle = b.m > 180 ? 'rgba(56,189,248,.8)' : 'rgba(110,231,183,.62)'
+          x.beginPath(); x.fillStyle = b.m > 180 ? 'rgba(25,26,28,.75)' : 'rgba(10,110,70,.6)'
           x.arc(b.x, b.y, Math.max(1.6, 1.6 + devicePixelRatio * (1 + b.m / 160)), 0, 6.2832); x.fill()
         }
       }

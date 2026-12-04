@@ -14,9 +14,10 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "px-6 py-3 rounded-xl text-[15px]",
+        // radius coherence: buttons share the 12px frame radius (see index.css)
+        default: "px-6 py-3 rounded-lg text-[15px]",
         sm: "px-4 py-2 rounded-lg text-sm",
-        icon: "size-9",
+        icon: "size-9 rounded-lg",
       },
     },
     defaultVariants: {
