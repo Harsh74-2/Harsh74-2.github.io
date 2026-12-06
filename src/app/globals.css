@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ── fonts (self-hosted, carried over from the live site) ── */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ── design tokens: deep space black + electric cyan/violet, cream text, amber core ── */
+@theme {
+  --color-void: #04060f;
+  --color-void-2: #0a0f1e;
+  --color-ink: #faf9f5;
+  --color-dim: rgba(250, 249, 245, 0.62);
+  --color-faint: rgba(250, 249, 245, 0.38);
+  --color-zap: #67e8f9; /* electric cyan — data/edges */
+  --color-pulse: #a78bfa; /* violet — emphasis */
+  --color-core: #fbbf24; /* amber — gravity core only */
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+a.textlink {
+  color: var(--color-zap);
+}
+a.textlink:hover {
+  text-decoration: underline;
+}
+
+/* focus visibility on dark */
+:focus-visible {
+  outline: 2px solid var(--color-zap);
+  outline-offset: 3px;
+}
+
+/* glass card primitive used by HUD, overlay cards, pages */
+.glass {
+  background: rgba(250, 249, 245, 0.04);
+  border: 1px solid rgba(250, 249, 245, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+/* ── blog post prose (dark restyle of the live-site post body) ── */
+.prose-post {
+  max-width: 44rem;
+}
+.prose-post h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.prose-post h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+.prose-post .meta {
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  margin-bottom: 2rem;
+}
+.prose-post p {
+  margin-bottom: 1.1rem;
+  line-height: 1.75;
+  color: var(--color-dim);
+}
+.prose-post strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.prose-post ul {
+  margin: 0 0 1.1rem 1.4rem;
+  list-style: disc;
+  color: var(--color-dim);
+  line-height: 1.75;
+}
+.prose-post li {
+  margin-bottom: 0.35rem;
+}
+.prose-post code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(103, 232, 249, 0.08);
+  border: 1px solid rgba(103, 232, 249, 0.15);
+  border-radius: 4px;
+  padding: 0.1em 0.4em;
+  color: var(--color-zap);
+}
+.prose-post pre {
+  margin: 0 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  background: var(--color-void-2);
+  border: 1px solid rgba(250, 249, 245, 0.1);
+  border-radius: 10px;
+}
+.prose-post pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.prose-post .note {
+  border-left: 3px solid var(--color-core);
+  background: rgba(251, 191, 36, 0.06);
+  padding: 0.9rem 1.1rem;
+  margin: 0 0 1.25rem;
+  border-radius: 0 8px 8px 0;
+  color: var(--color-dim);
+  line-height: 1.7;
+}
+.prose-post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+.prose-post th,
+.prose-post td {
+  border: 1px solid rgba(250, 249, 245, 0.12);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+  color: var(--color-dim);
+}
+.prose-post th {
+  color: var(--color-ink);
+  background: rgba(250, 249, 245, 0.04);
+}
+
+/* ── print (resume page, dark theme removed) ── */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    color-scheme: light;
+  }
+  .textlink {
+    color: #0a6e46 !important;
+  }
+  .glass {
+    background: transparent !important;
+    border-color: #ddd !important;
+    backdrop-filter: none !important;
+  }
+  .prose-post p,
+  .prose-post li,
+  .prose-post td {
+    color: #333 !important;
+  }
+}
