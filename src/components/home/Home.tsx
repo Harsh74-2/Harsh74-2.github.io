@@ -398,14 +398,7 @@ export default function Home() {
           </div>
         </section>
 
-        <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 px-6 py-10 md:px-24">
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-[color:var(--color-dim)]">
-            <a href={contact.benchmark} target="_blank" rel={EXT}>Benchmark site</a>
-            <a href="/blog/">Blog</a>
-            <a href="/resume/">Resume</a>
-            <a href={contact.linkedin} target="_blank" rel={EXT}>LinkedIn</a>
-            <a href={contact.kofi} target="_blank" rel={EXT}>Ko-fi</a>
-          </div>
+        <footer className="mx-auto flex max-w-6xl items-center justify-center border-t border-white/10 px-6 pb-24 pt-10 md:px-24 md:pb-10">
           <span className="mono text-[color:var(--color-faint)]">Harsh Kumar &copy; 2026</span>
         </footer>
       </main>
