@@ -1,7 +1,7 @@
 "use client";
 
 import * as THREE from "three";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import { scrollState, zoneT, smoothstep } from "@/lib/scrollState";
@@ -148,12 +148,20 @@ export default function SceneCanvas({
 }) {
   const tier = useMemo(detectTier, []);
   const high = tier === "high";
+  // hard pause when the tab is hidden (rAF also stops, this makes it explicit)
+  const [frameloop, setFrameloop] = useState<"always" | "never">("always");
+  useEffect(() => {
+    const onVis = () => setFrameloop(document.hidden ? "never" : "always");
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
       <Canvas
         eventSource={eventSource as never}
         eventPrefix={eventPrefix}
+        frameloop={frameloop}
         camera={{ position: [0, 0.6, 13.5], fov: 42, near: 0.1, far: 60 }}
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}

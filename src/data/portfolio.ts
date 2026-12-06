@@ -28,6 +28,10 @@ export interface Project {
   linkLabel: string;
   href: string;
   liveHref?: string;
+  /** Optional second link slot (e.g. deployed eval report). Renders as "Live report ↗". */
+  reportHref?: string;
+  /** Optional looping muted preview video under /assets; falls back to `media` as poster frame. */
+  video?: string | null;
   media: string; // /assets path
   mediaAlt: string;
   accent: "cyan" | "violet" | "amber"; // rim + card accent
@@ -56,6 +60,8 @@ export const projects: Project[] = [
     media: "/assets/agentdrift_report.png",
     mediaAlt: "agentdrift report: drift curve for gpt-oss:120b, 56% success at 13.4% per-step error, 0% recovery",
     accent: "violet",
+    reportHref: "/agentdrift-report/",
+    video: null,
   },
   {
     title: "VR Web App",
@@ -67,18 +73,23 @@ export const projects: Project[] = [
     media: "/assets/vr_scene.png",
     mediaAlt: "360 panorama view of the VR tour app with green hotspot spheres and the AI guide chat panel",
     accent: "amber",
+    video: null,
   },
 ] as const;
 
-// verified benchmark facts, carried over from the live site (static row — pauses on its own)
-export const tickerFacts: string[] = [
-  "3 model families under identical training budgets",
-  "5-6x accuracy cost with autoregressive feedback",
-  "7 Solar-System presets from NASA JPL Horizons",
-  "N = 10..100 per-body variable-N surrogates",
-  "0% task recovery on gpt-oss:120b agent chains",
-  "1149 links crawled green on the findings site",
+// verified benchmark facts (uniform value/label hierarchy); replaces the old
+// "1149 links crawled green" internal-QA fact with a capability metric
+export const tickerFacts: { value: string; label: string }[] = [
+  { value: "3", label: "model families under identical training budgets" },
+  { value: "5-6×", label: "accuracy cost with autoregressive feedback" },
+  { value: "7", label: "Solar-System presets from NASA JPL Horizons" },
+  { value: "N = 10..100", label: "per-body variable-N surrogates" },
+  { value: "0%", label: "task recovery on gpt-oss:120b agent chains" },
+  { value: "0", label: "external dependencies · agentdrift runs on stdlib Python" },
 ];
+
+export const availability =
+  "Open to remote ML / AI Engineering roles & freelance eval tooling";
 
 export const contact = {
   email: "harshkumarr74@gmail.com",

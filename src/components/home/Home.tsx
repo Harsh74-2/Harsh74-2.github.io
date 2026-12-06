@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { scrollState } from "@/lib/scrollState";
-import { identity, skills, projects, tickerFacts, contact } from "@/data/portfolio";
+import { identity, skills, projects, tickerFacts, contact, availability } from "@/data/portfolio";
 
 const SceneCanvas = dynamic(() => import("@/components/three/SceneCanvas"), { ssr: false });
 
@@ -21,8 +21,14 @@ function Label({ children }: { children: ReactNode }) {
   return <p className="mono mb-4 text-[color:var(--color-zap)]">{children}</p>;
 }
 
-function Fact({ children }: { children: ReactNode }) {
-  return <span className="mono text-[color:var(--color-dim)]">{children}</span>;
+// uniform fact hierarchy: bold tabular value + dim mono label
+function Fact({ value, label }: { value: string; label: string }) {
+  return (
+    <span className="mono flex items-baseline gap-2">
+      <b className="font-bold tabular-nums text-[color:var(--color-ink)]">{value}</b>
+      <span className="text-[color:var(--color-dim)]">{label}</span>
+    </span>
+  );
 }
 
 export default function Home() {
@@ -100,6 +106,25 @@ export default function Home() {
 
   const heroWords = identity.heroTitle.split(" ");
 
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<number | undefined>(undefined);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+    } catch {
+      // clipboard API unavailable (e.g. non-secure context) — pre-2000s fallback
+      const ta = document.createElement("textarea");
+      ta.value = contact.email;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    setCopied(true);
+    window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <div ref={wrap} className="relative">
       <SceneCanvas eventSource={wrap} eventPrefix="client" />
@@ -138,13 +163,11 @@ export default function Home() {
                 {z.label}
               </button>
             ))}
-            <span className="mx-1 h-4 w-px bg-white/15" />
-            <a className="px-3 py-1.5 text-[13px] text-[color:var(--color-dim)] hover:text-[color:var(--color-ink)]" href="/blog/">
-              Blog
-            </a>
-            <a className="px-3 py-1.5 text-[13px] text-[color:var(--color-dim)] hover:text-[color:var(--color-ink)]" href="/resume/">
-              Resume
-            </a>
+          </div>
+          {/* mobile: zones live in the bottom pill; top bar carries Blog/Resume */}
+          <div className="flex items-center gap-3 text-[13px] md:hidden">
+            <a className="text-[color:var(--color-dim)] hover:text-[color:var(--color-ink)]" href="/blog/">Blog</a>
+            <a className="text-[color:var(--color-dim)] hover:text-[color:var(--color-ink)]" href="/resume/">Resume</a>
           </div>
           <a
             href={contact.github}
@@ -240,8 +263,8 @@ export default function Home() {
             ))}
           </div>
           <div className="mt-14 flex max-w-3xl flex-wrap gap-x-8 gap-y-2 border-y border-white/10 py-4">
-            {tickerFacts.map((f, i) => (
-              <Fact key={i}>{f}</Fact>
+            {tickerFacts.map((f) => (
+              <Fact key={f.label} value={f.value} label={f.label} />
             ))}
           </div>
         </section>
@@ -259,11 +282,43 @@ export default function Home() {
           </section>
           {projects.map((p, i) => (
             <section key={p.title} className="flex min-h-screen items-center px-6 md:px-24">
-              <article data-stop3d className="glass w-full max-w-4xl rounded-3xl p-6 md:p-10">
+              <article
+                data-stop3d
+                onMouseEnter={() => {
+                  scrollState.hover = i;
+                }}
+                onMouseLeave={() => {
+                  if (scrollState.hover === i) scrollState.hover = null;
+                }}
+                className="glass w-full max-w-4xl rounded-3xl p-6 md:p-10"
+              >
                 <div className="grid items-start gap-8 md:grid-cols-[1.1fr_1fr]">
-                  <figure className="overflow-hidden rounded-2xl border border-white/10" style={{ order: i % 2 === 0 ? 0 : 1 }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.media} alt={p.mediaAlt} width={800} height={600} className="block w-full" />
+                  <figure
+                    className={`group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 bg-[color:var(--color-void-2)] ${
+                      i % 2 === 0 ? "" : "md:order-2"
+                    }`}
+                  >
+                    {p.video ? (
+                      <video
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        src={p.video}
+                        poster={p.media}
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                      />
+                    ) : (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={p.media}
+                        alt={p.mediaAlt}
+                        width={800}
+                        height={600}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    )}
                   </figure>
                   <div>
                     <div className="mb-3 flex flex-wrap items-baseline gap-3">
@@ -287,6 +342,11 @@ export default function Home() {
                           Live benchmark ↗
                         </a>
                       )}
+                      {p.reportHref && (
+                        <a href={p.reportHref} className="textlink text-[15px]">
+                          Live report ↗
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -298,23 +358,42 @@ export default function Home() {
         {/* ── Zone 4: Contact / gravity core ── */}
         <section id="contact" className="flex min-h-[110vh] flex-col items-center justify-center px-6 pb-20 text-center">
           <Label>04 / CONTACT</Label>
+          <p className="mono mb-5 flex items-center gap-2 text-[color:var(--color-dim)]">
+            <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-[color:var(--color-core)] motion-safe:animate-pulse" />
+            {availability}
+          </p>
           <h2 className="max-w-2xl text-[clamp(2rem,5vw,3.6rem)] font-bold tracking-tight">
             Every model obeys gravity. <span className="text-[color:var(--color-core)]">Say hello.</span>
           </h2>
           <div data-stop3d className="glass mt-10 flex max-w-xl flex-col items-center gap-6 rounded-3xl px-10 py-10">
-            <a
-              href={`mailto:${contact.email}`}
-              className="rounded-full bg-[color:var(--color-core)] px-7 py-3 text-[15px] font-bold text-black transition-transform hover:scale-[1.03]"
-            >
-              {contact.email}
-            </a>
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
-              <a className="textlink" href={contact.github} target="_blank" rel={EXT}>GitHub</a>
-              <a className="textlink" href={contact.linkedin} target="_blank" rel={EXT}>LinkedIn</a>
-              <a className="textlink" href={contact.kofi} target="_blank" rel={EXT}>Ko-fi</a>
-              <a className="textlink" href={contact.resumePdf}>Resume PDF</a>
-              <a className="textlink" href={contact.benchmark} target="_blank" rel={EXT}>Benchmark</a>
-              <a className="textlink" href="/blog/">Blog</a>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                onClick={copyEmail}
+                className="rounded-full bg-[color:var(--color-core)] px-7 py-3 text-[15px] font-bold text-black transition-transform hover:scale-[1.03]"
+              >
+                {copied ? "Copied!" : contact.email}
+              </button>
+              <a
+                href={contact.resumePdf}
+                className="glass rounded-full px-6 py-3 text-[15px] transition-colors hover:text-[color:var(--color-ink)] text-[color:var(--color-dim)]"
+                download
+              >
+                Resume PDF
+              </a>
+              <a
+                href={contact.github}
+                target="_blank"
+                rel={EXT}
+                className="glass rounded-full px-6 py-3 text-[15px] transition-colors hover:text-[color:var(--color-ink)] text-[color:var(--color-dim)]"
+              >
+                GitHub ↗
+              </a>
+            </div>
+            <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-[color:var(--color-faint)]">
+              <a className="hover:text-[color:var(--color-dim)]" href={contact.linkedin} target="_blank" rel={EXT}>LinkedIn</a>
+              <a className="hover:text-[color:var(--color-dim)]" href="/blog/">Blog</a>
+              <a className="hover:text-[color:var(--color-dim)]" href={contact.benchmark} target="_blank" rel={EXT}>Benchmark</a>
+              <a className="hover:text-[color:var(--color-dim)]" href={contact.kofi} target="_blank" rel={EXT}>Ko-fi</a>
             </div>
           </div>
         </section>
@@ -324,7 +403,8 @@ export default function Home() {
             <a href={contact.benchmark} target="_blank" rel={EXT}>Benchmark site</a>
             <a href="/blog/">Blog</a>
             <a href="/resume/">Resume</a>
-            <a href={contact.github} target="_blank" rel={EXT}>GitHub</a>
+            <a href={contact.linkedin} target="_blank" rel={EXT}>LinkedIn</a>
+            <a href={contact.kofi} target="_blank" rel={EXT}>Ko-fi</a>
           </div>
           <span className="mono text-[color:var(--color-faint)]">Harsh Kumar &copy; 2026</span>
         </footer>

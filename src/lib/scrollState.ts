@@ -7,6 +7,8 @@ export interface ScrollState {
   zones: { caps: number; projects: number; contact: number }; // 0..1 zone start fractions
   mouse: { x: number; y: number }; // -1..1 normalized
   reduced: boolean; // prefers-reduced-motion
+  /** index of the project currently hovered (card or 3D panel), else null */
+  hover: number | null;
 }
 
 export const scrollState: ScrollState = {
@@ -14,6 +16,7 @@ export const scrollState: ScrollState = {
   zones: { caps: 0.2, projects: 0.45, contact: 0.86 }, // corrected from DOM at mount
   mouse: { x: 0, y: 0 },
   reduced: false,
+  hover: null,
 };
 
 /** Progress of `t` within a zone. */

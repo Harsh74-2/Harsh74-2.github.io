@@ -70,10 +70,12 @@ function Panel({ index }: { index: number }) {
 
   useFrame((state, dt) => {
     const vis = projectsVisibility();
-    const target = hovered ? 1 : 0;
+    // glow when the pointer is over the 3D panel OR the matching HTML card
+    const active = hovered || scrollState.hover === index;
+    const target = active ? 1 : 0;
     strength.current += (target - strength.current) * Math.min(1, dt * 7);
     uniforms.uStrength.value = strength.current * vis;
-    if (frameMat.current) frameMat.current.opacity = (hovered ? 0.95 : 0.55) * vis;
+    if (frameMat.current) frameMat.current.opacity = (active ? 0.95 : 0.55) * vis;
     if (barMat.current) barMat.current.opacity = 0.7 * vis;
     if (group.current) {
       group.current.visible = vis > 0.01;
@@ -92,10 +94,12 @@ function Panel({ index }: { index: number }) {
         if (blocked3d(e.nativeEvent.target)) return;
         e.stopPropagation();
         setHovered(true);
+        scrollState.hover = index;
         document.body.style.cursor = "pointer";
       }}
       onPointerOut={() => {
         setHovered(false);
+        if (scrollState.hover === index) scrollState.hover = null;
         document.body.style.cursor = "auto";
       }}
       onPointerUp={(e) => {
