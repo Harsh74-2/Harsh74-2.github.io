@@ -13,7 +13,7 @@ export const resume = {
   statline: "3 model families · 7 OOD presets · 5-6x feedback penalty · N 10-100",
   education: {
     degree: "B.Sc. (Bachelor of Science), Computer Science",
-    when: "Expected November 2026",
+    when: "Graduated December 2026",
     where: "IU International University of Applied Sciences, Germany",
     points: ["Coursework focus: machine learning, algorithms, software engineering, mathematics."],
   },
