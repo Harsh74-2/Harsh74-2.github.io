@@ -41,19 +41,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "Acknow — client-verified delivery SaaS",
-    facts: ["Next.js 16", "TypeScript", "Supabase / Postgres RLS", "BYOK Stripe + Razorpay", "338 tests"],
-    blurb:
-      "Built and launched a live SaaS (acknow.dev): creators send deliverables as watermarked preview links, clients confirm with one click, and a PDF certificate binds the original file's sha256 hash to the acknowledgment. Payments run on the creator's own connected Stripe or Razorpay account (BYOK - no funds touch the platform), with a manual rail for off-platform settlements. Security posture: Postgres RLS with service-role-only writes, per-request CSP nonces under strict-dynamic, HMAC one-time delivery links, fail-closed webhook verification for three providers, atomic quota and retention triggers in SQL, and eight adversarial audit rounds reconciled with file:line evidence. Every behavior pinned by 338 tests, gated in a Docker sandbox.",
-    linkLabel: "Live product",
-    href: "https://acknow.dev",
-    liveHref: "https://acknow.dev",
-    media: "/assets/acknow_home.png",
-    mediaAlt: "Acknow landing page: hero, proof strip and pricing for the client-verified delivery SaaS",
-    accent: "cyan",
-    video: null,
-  },
-  {
     title: "N-body ML Surrogates",
     facts: ["PyTorch", "GNN", "LSTM", "MLP", "NASA JPL Horizons"],
     blurb:

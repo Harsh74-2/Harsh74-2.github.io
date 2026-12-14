@@ -206,16 +206,16 @@ export default function Home() {
 
       <main className="relative z-10">
         {/* ── Zone 1: Overview / Hero ── */}
-        <section id="overview" className="staged flex min-h-screen flex-col justify-center px-6 md:px-24">
+        <section id="overview" className="flex min-h-screen flex-col justify-center px-6 md:px-24">
           <p className="mono mb-5 text-[color:var(--color-faint)]">{identity.role}</p>
-          <h1 className="reveal-mask max-w-4xl text-[clamp(2.6rem,7vw,5.5rem)] font-bold leading-[1.03] tracking-tight">
+          <h1 className="max-w-4xl text-[clamp(2.6rem,7vw,5.5rem)] font-bold leading-[1.03] tracking-tight">
             {heroWords.map((w) => (
               <span key={w} className={w.includes("gravity") ? "text-[color:var(--color-zap)]" : undefined}>
                 {w}{" "}
               </span>
             ))}
           </h1>
-          <p className="reveal-mask mt-6 max-w-xl text-lg text-[color:var(--color-dim)]">{identity.heroLead}</p>
+          <p className="mt-6 max-w-xl text-lg text-[color:var(--color-dim)]">{identity.heroLead}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <button
               onClick={() => jump("projects")}

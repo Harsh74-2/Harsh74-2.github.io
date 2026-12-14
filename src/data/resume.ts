@@ -32,13 +32,13 @@ export const resume = {
   },
   projects: [
     {
-      title: "Acknow - client-verified delivery SaaS (live product)",
+      title: "Acknow - client-verified delivery SaaS (live)",
       when: "acknow.dev",
       href: "https://acknow.dev",
       points: [
         "Built and shipped a production SaaS end to end: watermarked delivery previews, one-time HMAC-hashed acknowledgment links, sha256-bound PDF certificates, and client payments on the creator's own connected Stripe or Razorpay account (BYOK), including a rail for off-platform settlements.",
-        "Ran the security posture as an engineering discipline: Postgres RLS with service-role-only writes and column-level grants, quota and retention enforced by SQL triggers, per-request CSP nonces with strict-dynamic, fail-closed HMAC webhook verification for Whop, Stripe and Razorpay, and eight adversarial audit rounds reconciled line by line.",
-        "Pinned every behavior with 338 tests run in a Docker sandbox; rate limits, session caps and file retention all enforced.",
+        "Security posture as engineering discipline: Postgres RLS with service-role-only writes, SQL-trigger quotas and retention, per-request CSP nonces with strict-dynamic, fail-closed HMAC webhook verification for three providers; eight adversarial audit rounds reconciled line by line.",
+        "Pinned every behavior with 338 tests run in a Docker sandbox.",
       ],
     },
     {
@@ -63,6 +63,7 @@ export const resume = {
     { group: "ML / DL", items: "PyTorch, graph neural networks, LSTM / RNN, MLP, training pipelines, OOD validation" },
     { group: "Python", items: "NumPy, data pipelines (npz / json), matplotlib, testing" },
     { group: "Engineering", items: "Git, Linux (WSL2), reproducible experiments, code review" },
-    { group: "Web", items: "JavaScript, Three.js / WebGL" },
+    { group: "Web", items: "TypeScript, Next.js / React 19, Three.js / WebGL, Supabase / Postgres" },
+    { group: "Product / Security", items: "BYOK payments (Stripe + Razorpay), CSP / webhook hardening, audit reconciliation" },
   ],
 } as const;
