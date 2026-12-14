@@ -154,7 +154,7 @@ export default function Home() {
                 key={z.id}
                 onClick={() => jump(z.id)}
                 aria-current={zone === i ? "true" : undefined}
-                className={`rounded-full px-3 py-1.5 text-[13px] transition-colors ${
+                className={`press rounded-full px-3 py-1.5 text-[13px] transition-colors ${
                   zone === i
                     ? "bg-[color:var(--color-zap)]/10 text-[color:var(--color-zap)]"
                     : "text-[color:var(--color-dim)] hover:text-[color:var(--color-ink)]"

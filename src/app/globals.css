@@ -188,3 +188,17 @@ a.textlink:hover {
     color: #333 !important;
   }
 }
+
+/* Interaction family (port of the operator's SaaS design pass): press
+   feedback, masked reveals, one curve. Reduced-motion collapses to static. */
+:root { --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1); }
+.press { transition: transform 150ms var(--ease-reveal); }
+.press:active { transform: scale(0.97); }
+.reveal-mask { clip-path: inset(0 0 0 0); animation: reveal-mask 380ms var(--ease-reveal) both; }
+@keyframes reveal-mask { from { clip-path: inset(0 0 100% 0); opacity: 0.6; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+.staged > .reveal-mask:nth-child(2) { animation-delay: 60ms; }
+.staged > .reveal-mask:nth-child(3) { animation-delay: 120ms; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-mask { animation: none; clip-path: none; opacity: 1; }
+  .press { transition: none; }
+}
