@@ -66,24 +66,23 @@
   <div class="entry-head"><b>Acknow - client-verified delivery SaaS (live)</b> <span class="when">acknow.dev</span></div>
   <ul>
     <li>Built and shipped a production SaaS: watermarked delivery previews, one-time HMAC-hashed acknowledgment links, sha256-bound PDF certificates, and client payments on the creator's own Stripe or Razorpay account (BYOK), plus a rail for off-platform settlements.</li>
-    <li>Security posture as discipline: Postgres RLS with service-role-only writes, SQL-trigger quotas and retention, per-request CSP nonces, fail-closed webhook verification for three providers; eight adversarial audit rounds reconciled line by line.</li>
+    <li>Security posture as discipline: Postgres RLS with service-role-only writes, SQL-trigger quotas and retention, per-request CSP nonces with strict-dynamic, fail-closed webhook verification for three providers; eight adversarial audit rounds reconciled line by line.</li>
     <li>Pinned every behavior with 338 tests run in a Docker sandbox.</li>
   </ul>
 </div>
 <div class="entry">
-  <div class="entry-head"><b>N-body-surrogates</b> <span class="when">github.com/Harsh74-2/N-body-surrogates</span></div>
+  <div class="entry-head"><b>agentdrift</b> <span class="when">github.com/Harsh74-2/agentdrift</span></div>
   <ul>
-    <li>Open-source benchmark: three model families compared under identical data pipelines, training budgets and unified evaluation.</li>
-    <li>Key finding: GNNs hold the lowest long-horizon drift; documented when autoregressive rollout compounds error ~5x versus single-step feedback.</li>
+    <li>Built an eval harness measuring how a single bad tool call compounds along an LLM-agent trajectory until the final answer breaks: onset-based per-step error estimation, recovery rates, amplification against the baseline.</li>
+    <li>Measured gpt-oss:120b at 56% task success with 13.4% per-step error and 0% recovery: the model never corrects its first mistake. Zero-dep stdlib Python.</li>
   </ul>
 </div>
 <div class="entry">
   <div class="entry-head"><b>VR Web App</b> <span class="when">github.com/Harsh74-2/VR-WEB-APP</span></div>
   <ul>
-    <li>Interactive virtual-reality experience running in the browser; JavaScript and WebGL, no native install.</li>
+    <li>Built a browser VR tour platform end to end (React, A-Frame, Express, MongoDB): 360 panorama with hotspots plus an AI guide agent backed by a local LLM.</li>
   </ul>
 </div>
-
 <h2>Skills</h2>
 <div class="skills">
   <p><b>ML / DL</b> PyTorch, graph neural networks, LSTM / RNN, MLP, training pipelines, model evaluation, OOD validation</p>
