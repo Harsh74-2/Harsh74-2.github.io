@@ -32,6 +32,16 @@ export const resume = {
   },
   projects: [
     {
+      title: "Acknow - client-verified delivery SaaS (live product)",
+      when: "acknow.dev",
+      href: "https://acknow.dev",
+      points: [
+        "Built and shipped a production SaaS end to end: watermarked delivery previews, one-time HMAC-hashed acknowledgment links, sha256-bound PDF certificates, and client payments on the creator's own connected Stripe or Razorpay account (BYOK), including a rail for off-platform settlements.",
+        "Ran the security posture as an engineering discipline: Postgres RLS with service-role-only writes and column-level grants, quota and retention enforced by SQL triggers, per-request CSP nonces with strict-dynamic, fail-closed HMAC webhook verification for Whop, Stripe and Razorpay, and eight adversarial audit rounds reconciled line by line.",
+        "Pinned every behavior with 338 tests run in a Docker sandbox; rate limits, session caps and file retention all enforced.",
+      ],
+    },
+    {
       title: "agentdrift",
       when: "github.com/Harsh74-2/agentdrift",
       href: "https://github.com/Harsh74-2/agentdrift",

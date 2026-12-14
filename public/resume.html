@@ -1,14 +1,107 @@
 <!doctype html>
-<!-- redirect stub: the old URL /resume.html now lives at /resume/ -->
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Resume - Harsh Kumar</title>
-  <meta http-equiv="refresh" content="0; url=/resume/" />
-  <link rel="canonical" href="https://harsh74-2.github.io/resume/" />
-  <script>location.replace("/resume/")</script>
+<meta charset="utf-8">
+<title>Harsh Kumar - Resume</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 10.5pt/1.45 "Segoe UI", system-ui, sans-serif; color: #1a1a1a; }
+  .page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 14mm 16mm; }
+  @media print { body { -webkit-print-color-adjust: exact; } .page { width: auto; } }
+
+  header { border-bottom: 2px solid #1a1a1a; padding-bottom: 10px; margin-bottom: 12px; }
+  h1 { font-size: 21pt; letter-spacing: 0.5px; }
+  .tagline { font-size: 10pt; color: #444; margin-top: 2px; }
+  .contact { font-size: 9pt; margin-top: 6px; color: #333; }
+  .contact span { margin-right: 14px; white-space: nowrap; }
+
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1.2px; border-bottom: 1px solid #bbb; padding-bottom: 2px; margin: 14px 0 8px; color: #1a1a1a; }
+
+  .entry { margin-bottom: 8px; }
+  .entry-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .entry-head b { font-size: 11pt; }
+  .entry-head .when { font-size: 9pt; color: #555; white-space: nowrap; }
+  .entry-sub { font-size: 9.5pt; font-style: italic; color: #444; margin-bottom: 2px; }
+
+  ul { margin: 3px 0 0 16px; }
+  li { margin-bottom: 2.5px; }
+  a { color: #1a1a1a; text-decoration: none; }
+
+  .skills p { margin-bottom: 3px; }
+  .skills b { display: inline-block; min-width: 118px; }
+</style>
 </head>
 <body>
-  <p>Resumed at <a href="/resume/">/resume/</a>.</p>
+<div class="page">
+
+<header>
+  <h1>HARSH KUMAR</h1>
+  <div class="tagline">Machine Learning Engineer &middot; Deep Learning, Model Evaluation, Simulation</div>
+  <div class="contact">
+    <span>harshkumarr74@gmail.com</span>
+    <span>+91 79880 48320</span>
+    <span>github.com/Harsh74-2</span>
+    <span>harsh74-2.github.io</span>
+  </div>
+</header>
+
+<h2>Bachelor Thesis</h2>
+<div class="entry">
+  <div class="entry-head">
+    <b>Accelerating Spatial Universe Simulations: A Performance Analysis of Neural Network Surrogates vs. Traditional Algorithmic Models in Python</b>
+    <span class="when">Submitted 25 Sep 2026</span>
+  </div>
+  <div class="entry-sub">IU International University of Applied Sciences, Germany</div>
+  <ul>
+    <li>Built per-body, variable-N surrogate pipelines in PyTorch (MLP, LSTM, graph neural networks) for 3D gravitational N-body simulation, trained at body counts N = 10, 25, 50 and 100.</li>
+    <li>Validated all three architectures out of distribution on real Solar-System initial conditions sourced from NASA JPL Horizons ephemerides across 7 presets.</li>
+    <li>Designed the evaluation methodology: held-out test splits, unified metrics across model types, and a rollout-stability benchmark quantifying autoregressive error compounding.</li>
+    <li>Published all results, animations and evaluation dashboards as a public benchmark site: harsh74-2.github.io/N-body-surrogates</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="entry-head"><b>Acknow - client-verified delivery SaaS (live)</b> <span class="when">acknow.dev</span></div>
+  <ul>
+    <li>Built and shipped a production SaaS: watermarked delivery previews, one-time HMAC-hashed acknowledgment links, sha256-bound PDF certificates, and client payments on the creator's own Stripe or Razorpay account (BYOK), plus a rail for off-platform settlements.</li>
+    <li>Security posture as discipline: Postgres RLS with service-role-only writes, SQL-trigger quotas and retention, per-request CSP nonces, fail-closed webhook verification for three providers; eight adversarial audit rounds reconciled line by line.</li>
+    <li>Pinned every behavior with 338 tests run in a Docker sandbox.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="entry-head"><b>N-body-surrogates</b> <span class="when">github.com/Harsh74-2/N-body-surrogates</span></div>
+  <ul>
+    <li>Open-source benchmark: three model families compared under identical data pipelines, training budgets and unified evaluation.</li>
+    <li>Key finding: GNNs hold the lowest long-horizon drift; documented when autoregressive rollout compounds error ~5x versus single-step feedback.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="entry-head"><b>VR Web App</b> <span class="when">github.com/Harsh74-2/VR-WEB-APP</span></div>
+  <ul>
+    <li>Interactive virtual-reality experience running in the browser; JavaScript and WebGL, no native install.</li>
+  </ul>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>ML / DL</b> PyTorch, graph neural networks, LSTM / RNN, MLP, training pipelines, model evaluation, OOD validation</p>
+  <p><b>Python</b> NumPy, data pipelines (npz/json), matplotlib, testing</p>
+  <p><b>Engineering</b> Git, Linux (WSL2), scripting, code review, reproducible experiments</p>
+  <p><b>Web / Other</b> JavaScript, Three.js / WebGL, HTML / CSS, LaTeX</p>
+</div>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="entry-head"><b>B.Sc. Computer Science</b> <span class="when">April 2022 - November 2026</span></div>
+  <div class="entry-sub">IU International University of Applied Sciences, Germany</div>
+  <ul>
+    <li>Thesis submitted September 2026; graduation November 2026.</li>
+    <li>Coursework focus: machine learning, algorithms, software engineering, mathematics.</li>
+  </ul>
+</div>
+
+</div>
 </body>
 </html>

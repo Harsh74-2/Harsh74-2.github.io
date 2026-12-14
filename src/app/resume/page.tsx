@@ -29,10 +29,10 @@ export default function Resume() {
     <>
       <SiteNav active="resume" />
       <main className="mx-auto max-w-3xl px-6 pb-16 pt-16 print:max-w-none print:pt-0" data-resume>
-        <header>
-          <h1 className="text-[clamp(2.2rem,5vw,3.2rem)] font-bold tracking-tight">{resume.name}</h1>
-          <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-[color:var(--color-dim)]">{resume.tagline}</p>
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
+        <header className="staged">
+          <h1 className="reveal-mask text-[clamp(2.2rem,5vw,3.2rem)] font-bold tracking-tight">{resume.name}</h1>
+          <p className="reveal-mask mt-3 max-w-2xl text-[16px] leading-relaxed text-[color:var(--color-dim)]">{resume.tagline}</p>
+          <div className="reveal-mask mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
             {resume.contactLinks.map((l) => (
               <a key={l.label} className={l.label.startsWith("India") ? "text-[color:var(--color-faint)]" : "textlink"} href={l.href}>
                 {l.label}
@@ -40,10 +40,10 @@ export default function Resume() {
             ))}
           </div>
           <div className="mt-5 flex flex-wrap gap-3 print:hidden">
-            <a href="/resume.pdf" download className="rounded-full bg-[color:var(--color-ink)] px-5 py-2.5 text-[13px] font-bold text-black">
+            <a href="/resume.pdf" download className="press rounded-full bg-[color:var(--color-ink)] px-5 py-2.5 text-[13px] font-bold text-black">
               Download PDF
             </a>
-            <a href="/" className="glass rounded-full px-5 py-2.5 text-[13px] text-[color:var(--color-dim)]">
+            <a href="/" className="press glass rounded-full px-5 py-2.5 text-[13px] text-[color:var(--color-dim)]">
               Portfolio
             </a>
           </div>

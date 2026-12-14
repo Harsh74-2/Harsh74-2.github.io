@@ -28,7 +28,7 @@ export default function BlogList() {
           {posts.map((p, i) => (
             <article key={p.slug}>
               <h2 className={i === 0 ? "text-2xl font-bold tracking-tight" : "text-xl font-bold tracking-tight"}>
-                <a className="textlink" href={`/blog/${p.slug}/`}>
+                <a className="press textlink" href={`/blog/${p.slug}/`}>
                   {p.title}
                 </a>
               </h2>
