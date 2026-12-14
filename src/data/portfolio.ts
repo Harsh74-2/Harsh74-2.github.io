@@ -12,6 +12,8 @@ export const identity = {
     "I study computer science at IU International University of Applied Sciences, where my bachelor thesis compared neural surrogates against a leapfrog gravitational integrator. The part I care most about is honest evaluation: held-out test splits, out-of-distribution checks on real ephemeris data, and knowing when a model compounds its own errors.",
     "Currently building agent-evaluation tooling and sharpening the same evaluation discipline on smaller research questions.",
     "I also ship products: Acknow (acknow.dev), a client-verified delivery SaaS with a payments-company security posture, built solo and launched in 2026.",
+    "I also ship products: Acknow (acknow.dev), a client-verified delivery SaaS with a payments-company security posture, built solo and launched in 2026.",
+    "I also ship products: Acknow (acknow.dev), a client-verified delivery SaaS with a payments-company security posture, built solo and launched in 2026.",
   ],
 } as const;
 
@@ -40,6 +42,18 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+    {
+      title: "Acknow - client-verified delivery SaaS (live)",
+      facts: ["Next.js 16", "TypeScript", "Supabase / Postgres RLS", "BYOK Stripe + Razorpay", "338 tests"],
+      blurb:
+        "Built and shipped a live SaaS (acknow.dev): creators send deliverables as watermarked preview links, clients confirm with one click, and a PDF certificate binds the original file's sha256 hash to the acknowledgment. Payments run on the creator's own connected Stripe or Razorpay account (BYOK - no funds touch the platform), with a manual rail for off-platform settlements. Security posture: Postgres RLS with service-role-only writes, per-request CSP nonces under strict-dynamic, HMAC one-time delivery links, fail-closed webhook verification for three providers, and eight adversarial audit rounds reconciled line by line. 338 tests, gated in a Docker sandbox.",
+      linkLabel: "Live product",
+      href: "https://acknow.dev",
+      liveHref: "https://acknow.dev",
+      media: "/assets/acknow_home.png",
+      mediaAlt: "Acknow landing page: hero, proof strip and pricing for the client-verified delivery SaaS",
+      accent: "cyan",
+    },
   {
     title: "N-body ML Surrogates",
     facts: ["PyTorch", "GNN", "LSTM", "MLP", "NASA JPL Horizons"],
