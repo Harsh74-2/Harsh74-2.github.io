@@ -10,6 +10,7 @@ export const PANEL_POSITIONS = [
   new THREE.Vector3(4, 0.6, -2), // flagship right — camera slides right→left
   new THREE.Vector3(0, 0.6, -2),
   new THREE.Vector3(-4, 0.6, -2),
+  new THREE.Vector3(-6.5, 0.6, -2), // 4th slot (Acknow) continues the right→left slide
 ];
 
 // Faux-glass shader: fresnel rim + faint vertical fill, tinted per project accent.

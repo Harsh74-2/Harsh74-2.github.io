@@ -42,6 +42,16 @@ export const resume = {
       ],
     },
     {
+      title: "Acknow - client-verified delivery SaaS (live)",
+      when: "acknow.dev",
+      href: "https://acknow.dev",
+      points: [
+        "Built and shipped a production SaaS end to end: watermarked delivery previews, one-time HMAC-hashed acknowledgment links, sha256-bound PDF certificates, and client payments on the creator's own connected Stripe or Razorpay account (BYOK), including a rail for off-platform settlements.",
+        "Security posture as engineering discipline: Postgres RLS with service-role-only writes, SQL-trigger quotas and retention, per-request CSP nonces with strict-dynamic, fail-closed HMAC webhook verification for three providers; eight adversarial audit rounds reconciled line by line.",
+        "Pinned every behavior with 338 tests run in a Docker sandbox.",
+      ],
+    },
+    {
       title: "agentdrift",
       when: "github.com/Harsh74-2/agentdrift",
       href: "https://github.com/Harsh74-2/agentdrift",
