@@ -269,14 +269,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Zone 3: Projects (3 cards, 1 screen each) ── */}
+        {/* ── Zone 3: Projects (1 screen each) ── */}
         <div id="projects">
           <section className="flex min-h-[45vh] items-end px-6 pb-10 md:px-24">
             <div>
               <Label>03 / PROJECTS</Label>
               <h2 className="text-[clamp(1.9rem,4vw,3rem)] font-bold tracking-tight">Selected work</h2>
               <p className="mt-3 max-w-xl text-[color:var(--color-dim)]">
-                Three open projects. Every number on the benchmark pages comes from a held-out test split, read straight from the result files.
+                Four projects. The ML numbers on the benchmark pages come from held-out test splits, read straight from the result files; Acknow is shipped and live at its own domain.
               </p>
             </div>
           </section>
