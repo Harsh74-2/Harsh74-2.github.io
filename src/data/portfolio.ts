@@ -12,8 +12,6 @@ export const identity = {
     "I study computer science at IU International University of Applied Sciences, where my bachelor thesis compared neural surrogates against a leapfrog gravitational integrator. The part I care most about is honest evaluation: held-out test splits, out-of-distribution checks on real ephemeris data, and knowing when a model compounds its own errors.",
     "Currently building agent-evaluation tooling and sharpening the same evaluation discipline on smaller research questions.",
     "I also ship products: Acknow (acknow.dev), a client-verified delivery SaaS with a payments-company security posture, built solo and launched in 2026.",
-    "I also ship products: Acknow (acknow.dev), a client-verified delivery SaaS with a payments-company security posture, built solo and launched in 2026.",
-    "I also ship products: Acknow (acknow.dev), a client-verified delivery SaaS with a payments-company security posture, built solo and launched in 2026.",
   ],
 } as const;
 
@@ -124,6 +122,13 @@ export interface PostMeta {
 }
 
 export const posts: PostMeta[] = [
+  {
+    slug: "acknow-launch",
+    title: "Launching Acknow: proof of delivery, without holding anyone's money",
+    meta: "2026-12-15 · launch post, product, security posture",
+    blurb:
+      "Acknow (acknow.dev) turns 'did you even send it?' into a checkable certificate: watermarked preview links, one-click client acknowledgment, and a PDF that binds the sha256 of the original file to the delivery - on a strict no-custody payment model.",
+  },
   {
     slug: "gpu-walkthrough",
     title: "Train a neural N-body surrogate in an afternoon",

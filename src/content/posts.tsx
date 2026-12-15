@@ -199,7 +199,52 @@ const oodChecklist: ReactNode = (
   </>
 );
 
+const acknowLaunch: ReactNode = (
+  <>
+    <h1>Launching Acknow: proof of delivery, without holding anyone&apos;s money</h1>
+    <p className="meta">2026-12-15 &middot; Harsh Kumar &middot; the launch post for <a className="textlink" href="https://acknow.dev">acknow.dev</a></p>
+
+    <p>Every freelancer knows the ending of this story: the file is delivered, the client goes quiet, and weeks later the question &ldquo;did you even send it?&rdquo; has no receipt to answer with. Acknow (<a className="textlink" href="https://acknow.dev">acknow.dev</a>) closes that gap. You send the work as a watermarked preview link, the client confirms with one click, and a PDF certificate binds the acknowledgment to the exact bytes you delivered.</p>
+
+    <h2>The part I refuse to do</h2>
+
+    <p>Acknow never touches the money. Payments run entirely on the creator&apos;s own connected Stripe or Razorpay account (bring your own keys); a manual rail records settlements that happened off-platform; and a free track hands over the deliverable with no payment rail at all. I am not becoming a payment intermediary &mdash; in my jurisdiction that would put the product in the payment-aggregator register, and more importantly, custody is where small platforms die. The tool verifies delivery. Money is your business.</p>
+
+    <h2>What the certificate is worth</h2>
+
+    <p>The certificate is a hash, not an opinion. It records the sha256 of the original file together with the acknowledgment, so &ldquo;client X acknowledged this work on this date&rdquo; becomes a checkable claim instead of a screenshot of an email thread. Every acknowledgment link is a one-time HMAC token, hashed at mint and consumed once.</p>
+
+    <h2>Security posture, stated plainly</h2>
+
+    <p>I built this like the answer to &ldquo;what would an auditor look for?&rdquo;</p>
+
+    <ul>
+      <li>Postgres row-level security everywhere; only the service role writes sensitive tables, the authenticated user reads only their own rows</li>
+      <li>Per-request Content-Security-Policy nonces under <code>strict-dynamic</code> &mdash; no inline script is ever trusted</li>
+      <li>Fail-closed webhook verification for three payment providers: an unverified claim does not change state</li>
+      <li>Eight adversarial audit rounds, each finding reconciled against source with file-and-line evidence before any fix landed</li>
+      <li>338 tests, gated to run in a Docker sandbox</li>
+      <li>Sessions capped at three days; the retention sweep deletes client-side data on schedule</li>
+    </ul>
+
+    <h2>Design in one sentence</h2>
+
+    <p>Client-facing surfaces are deliberately calm: watermarked previews, one visible action at a time, honest dead-end states. If a link expired or was superseded, the page says exactly that instead of a vague error. The certificate is the brand object: paper and ink over a dark base, no decorative noise.</p>
+
+    <h2>The stack</h2>
+
+    <p>Next.js 16 (App Router, TypeScript strict), Supabase (Postgres RLS, auth, storage) on Vercel, Resend for magic links, BYOK Stripe and Razorpay. No analytics, no tracking cookies &mdash; the storage notice on the site is short because the list of what is stored is short.</p>
+
+    <h2>What is next</h2>
+
+    <p>The product is live now. Launch week is onboarding: the first creators through the flow, every confusion becoming a task, and outreach to agencies that need acknowledgment trails for every handoff. If you want to be one of the first five, start at <a className="textlink" href="https://acknow.dev">acknow.dev</a> or write to support@acknow.dev.</p>
+
+    <p><a className="textlink" href="https://github.com/Harsh74-2">GitHub</a> &middot; <a className="textlink" href="https://harsh74-2.github.io/">Portfolio</a> &middot; <a className="textlink" href="https://ko-fi.com/harsh40194">Support this work on Ko-fi ↗</a></p>
+  </>
+);
+
 export const POST_BODY: Record<string, ReactNode> = {
+  "acknow-launch": acknowLaunch,
   "gpu-walkthrough": gpuWalkthrough,
   "compounding-cost": compoundingCost,
   "ood-checklist": oodChecklist,
